@@ -73,8 +73,8 @@ class PruebasExportadorCSV(unittest.TestCase):
 
             self.assertEqual(
                 filas[0]["tipo"],
-                "Acceso no autorizado, área crítica"
-            )
+                "General"
+        )
 
     def test_06_no_modificar_original(self):
         ids_antes = [i.id for i in self.gestor.listar()]

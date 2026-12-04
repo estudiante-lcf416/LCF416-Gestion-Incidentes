@@ -1,83 +1,69 @@
 Gestión de Incidentes de Ciberseguridad
 
-Objetivo
+Descripción
 
-Aplicación académica en Python para practicar programación orientada a objetos.
+Aplicación académica desarrollada en Python para registrar, consultar y administrar incidentes de ciberseguridad mediante programación orientada a objetos.
 
-Clase 7
+Funcionalidades
 
-* Asociación entre Usuario e Incidente.
-* Dependencia entre GestorIncidentes y Notificador.
-* Uso de Git y GitHub para el control de versiones.
+* Registrar incidentes generales, de tipo Malware y de tipo Acceso.
+* Validar que el folio no esté vacío y evitar folios duplicados.
+* Validar la gravedad de los incidentes.
+* Mostrar reportes mediante polimorfismo.
+* Cerrar y reabrir incidentes.
+* Consultar incidentes pendientes ordenados por gravedad.
+* Exportar los incidentes pendientes a un archivo CSV.
 
-Organización del proyecto
+Tecnologías utilizadas
 
-* src/main.py: archivo principal y gestor de incidentes.
-* src/modelos/usuario.py: clase Usuario.
-* src/modelos/incidente.py: clase Incidente.
-* src/servicios/notificador.py: clase Notificador.
-* .gitignore: archivos y carpetas que Git debe ignorar.
+* Python 3
+* Programación orientada a objetos
+* Módulos de la biblioteca estándar de Python
+* CSV
+* unittest
 
-Ejecución
+Estructura del proyecto
 
-Para ejecutar el programa, abre una terminal en la carpeta principal del proyecto y utiliza el siguiente comando:
+* src/main.py: menú principal de la aplicación.
+* src/modelos/: clases de incidentes y usuarios.
+* src/servicios/: gestión de incidentes y notificaciones.
+* src/exportador_csv.py: exportación de reportes CSV.
+* src/pruebas/: pruebas automatizadas.
 
+Ejecución del programa
+
+Desde la carpeta principal del proyecto, ejecutar:
+
+$env:PYTHONPATH="src"
 python src/main.py
 
-Funcionalidad
+Opciones del menú
 
-El programa permite registrar usuarios e incidentes, asignar responsables, consultar resúmenes y cerrar un incidente mediante el gestor, que envía una notificación.
+1. Registrar incidente.
+2. Listar incidentes.
+3. Cerrar o reabrir incidente.
+4. Consultar pendientes priorizados.
+5. Exportar pendientes a CSV.
+6. Salir.
 
+Ejecución de las pruebas
 
-Clase 8
+Desde la carpeta principal, ejecutar:
 
-En esta clase se trabajó la agregación entre las clases GestorIncidentes e Incidente.
+$env:PYTHONPATH="src"
+python -m unittest discover -s src/pruebas -v
 
-Cambios realizados
+El proyecto cuenta actualmente con 19 pruebas automatizadas, todas aprobadas.
 
-* Se agregó la validación de las gravedades de los incidentes.
-* Se implementó la clase GestorIncidentes para administrar incidentes.
-* Se agregó el control para evitar IDs duplicados.
-* Se implementó la eliminación de incidentes.
-* Se agregó el conteo de incidentes por gravedad.
-* Se realizaron pruebas con seis incidentes ficticios.
+Archivo CSV
 
-Ejecución
+La opción de exportación genera el archivo reporte_pendientes.csv con los campos:
 
-Para ejecutar el proyecto desde la terminal:
+* folio
+* tipo
+* gravedad
+* estado
 
-python src/main.py
+Objetivo académico
 
-Clase 9
-
-En esta clase se trabajó la herencia, el polimorfismo y la visibilidad en Python.
-
-Cambios realizados
-
-* Se agregaron las clases IncidenteMalware e IncidenteAcceso.
-* Se implementó la herencia mediante super().
-* Se utilizó el polimorfismo para generar reportes según el tipo de incidente.
-* Se agregaron propiedades y validaciones para controlar la gravedad y el estado.
-* Se realizaron pruebas automatizadas.
-
-Clase 10
-
-En esta clase se integraron los temas de la Unidad III al proyecto de Gestión de Incidentes de Ciberseguridad.
-
-Cambios realizados
-
-* Se reforzó la asociación entre Usuario e Incidente mediante la asignación de responsables.
-* Se mantuvo la agregación entre GestorIncidentes e Incidente.
-* Se implementó la dependencia entre GestorIncidentes y Notificador.
-* Se integró la jerarquía de clases mediante IncidenteMalware e IncidenteAcceso.
-* Se verificó el funcionamiento del polimorfismo.
-* Se ejecutaron seis pruebas automatizadas, todas aprobadas.
-
-Pruebas automatizadas
-
-Para ejecutar las pruebas desde la carpeta principal del proyecto en PowerShell:
-
-$env:PYTHONPATH = "src"
-python -m unittest discover -s src/pruebas -p "test_*.py" -v
-
-Resultado: 6 pruebas aprobadas (OK).
+Aplicar los conceptos de programación orientada a objetos, incluyendo clases, herencia, polimorfismo, asociación, validaciones, manejo de estados, organización del código y pruebas automatizadas.

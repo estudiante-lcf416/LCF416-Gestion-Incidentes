@@ -2,15 +2,24 @@ class ExportadorCSV:
     CAMPOS = ("folio", "tipo", "gravedad", "estado")
 
     def construir_filas(self, incidentes):
-        return [
-            {
-                "folio": str(i.id),
-                "tipo": i.descripcion,
-                "gravedad": i.gravedad,
-                "estado": i.estado
-            }
-            for i in incidentes
-        ]
+        filas = []
+
+        for incidente in incidentes:
+            if isinstance(incidente, IncidenteMalware):
+                tipo = "Malware"
+            elif isinstance(incidente, IncidenteAcceso):
+                tipo = "Acceso"
+            else:
+                tipo = "General"
+
+            filas.append({
+                "folio": str(incidente.id),
+                "tipo": tipo,
+                "gravedad": incidente.gravedad,
+                "estado": incidente.estado
+            })
+
+        return filas
 
     def exportar(self, incidentes, destino):
         import csv
@@ -27,3 +36,7 @@ class ExportadorCSV:
             escritor.writerows(self.construir_filas(incidentes))
 
         return destino
+
+
+from modelos.incidente_malware import IncidenteMalware
+from modelos.incidente_acceso import IncidenteAcceso
