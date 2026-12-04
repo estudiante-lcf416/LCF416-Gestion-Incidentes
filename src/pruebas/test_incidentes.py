@@ -45,6 +45,10 @@ class TestIncidentes(unittest.TestCase):
         with self.assertRaises(ValueError):
             incidente.gravedad = "Urgente"
 
+    def test_T07_folio_vacio(self):
+        with self.assertRaises(ValueError):
+            Incidente("", "Prueba de folio", "Alta")
+
     def test_T05_estados(self):
         incidente = Incidente(107, "Prueba", "Media")
         incidente.cerrar()

@@ -1,5 +1,8 @@
 class Incidente:
     def __init__(self, id, descripcion, gravedad):
+        if id is None or str(id).strip() == "":
+            raise ValueError("El folio no puede estar vacío.")
+
         self.id = id
         self.descripcion = descripcion
         self.gravedad = gravedad
